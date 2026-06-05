@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>စစ်ပင်အရံမီးသတ်တပ်ဖွဲ့</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-image-container">
+                <img src="https://images.unsplash.com/photo-1599740831661-ee21255c817e?auto=format&fit=crop&q=80&w=600" id="loadingGroupImage" alt="စစ်ပင်အရံမီးသတ်တပ်ဖွဲ့">
+            </div>
+            
+            <h1 class="loading-title">စစ်ပင်အရံမီးသတ်တပ်ဖွဲ့</h1>
+            
+            <div class="road">
+                <div id="fireTruck" class="fire-truck siren-light">🚒</div>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="progressText" class="progress-text">Loading 0%</div>
+        </div>
+    </div>
+
+    <div id="appContent" style="display: none;">
+        <header class="glow-header">
+            <span class="header-icon animate-siren">🚨</span> 
+            စစ်ပင်အရံမီးသတ်တပ်ဖွဲ့
+            <span class="header-icon animate-siren">🚨</span>
+        </header>
+
+        <div id="mainMenu" class="grid-container">
+            <div class="menu-card" onclick="openPage('membersPage')">
+                <div class="icon-circle shadow-members">👥</div>
+                <div class="title">အဖွဲ့ဝင်များ</div>
+            </div>
+            <div class="menu-card" onclick="openPage('itemsPage')">
+                <div class="icon-circle shadow-items">🧯</div>
+                <div class="title">ပစ္စည်းကိရိယာ</div>
+            </div>
+            <div class="menu-card" onclick="openPage('logsPage')">
+                <div class="icon-circle shadow-logs">🎥</div>
+                <div class="title">မီဒီယာမှတ်တမ်း</div>
+            </div>
+            <div class="menu-card" onclick="openPage('expensesPage')">
+                <div class="icon-circle shadow-expenses">💰</div>
+                <div class="title">ကုန်ကျစရိတ်</div>
+            </div>
+            <div class="menu-card full-width" onclick="openPage('phonesPage')">
+                <div class="icon-circle shadow-phones">📞</div>
+                <div class="title-container">
+                    <div class="title" style="color: #fff; font-size: 1.1rem;">အရေးပေါ်ဆက်သွယ်ရန်ဖုန်းများ</div>
+                    <small style="color: #ffcdd2; font-size: 0.75rem;">တပ်ဖွဲ့ဝင်တာဝန်ခံများသို့ အမြန်ဖုန်းခေါ်ရန်</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="membersPage" class="page-content">
+                <button class="back-btn" onclick="goBack()">⬅️ နောက်သို့</button>
+                <div class="card">
+                    <h2>👥 အဖွဲ့ဝင်များ ထည့်ရန်</h2>
+                    <div class="form-group">
+                        <input type="text" id="memberName" placeholder="အဖွဲ့ဝင်အမည်">
+                        <input type="text" id="memberRole" placeholder="တာဝန် (ဥပမာ-တပ်စုမှူး)">
+                        <button class="add-btn btn-members" onclick="addMember()">ထည့်မည်</button>
+                    </div>
+                    <ul id="memberList" class="custom-list"></ul>
+                </div>
+            </div>
+
+            <div id="itemsPage" class="page-content">
+                <button class="back-btn" onclick="goBack()">⬅️ နောက်သို့</button>
+                <div class="card">
+                    <h2>🧯 ပစ္စည်းကိရိယာများ မှတ်တမ်း</h2>
+                    <div class="form-group">
+                        <input type="text" id="itemName" placeholder="ပစ္စည်းအမည်">
+                        <input type="number" id="itemQty" placeholder="အရေအတွက်">
+                        <button class="add-btn btn-items" onclick="addItem()">မှတ်မည်</button>
+                    </div>
+                    <ul id="itemList" class="custom-list"></ul>
+                </div>
+            </div>
+
+            <div id="logsPage" class="page-content">
+                <button class="back-btn" onclick="goBack()">⬅️ နောက်သို့</button>
+                <div class="card">
+                    <h2>🎥 လုပ်ဆောင်ချက်နှင့် မီဒီယာမှတ်တမ်း</h2>
+                    <div class="form-group">
+                        <input type="text" id="logActivity" placeholder="ဖြစ်စဉ်/လှုပ်ရှားမှု အကြောင်းအရာ">
+                        
+                        <div class="media-upload-options">
+                            <label class="file-input-label btn-blue">
+                                📷 ဓာတ်ပုံ တင်ရန်
+                                <input type="file" id="logImage" accept="image/*" style="display: none;">
+                            </label>
+                            
+                            <label class="file-input-label btn-purple">
+                                📹 ဗီဒီယို တင်ရန်
+                                <input type="file" id="logVideo" accept="video/*" style="display: none;">
+                            </label>
+                        </div>
+
+                        <div id="imagePreviewContainer" style="display:none; text-align:center; margin: 10px 0;">
+                            <img id="imagePreview" src="" alt="Preview" style="max-width:100%; max-height:150px; border-radius:12px;">
+                        </div>
+
+                        <div id="videoPreviewContainer" style="display:none; text-align:center; margin: 10px 0;">
+                            <video id="videoPreview" controls style="max-width:100%; max-height:150px; border-radius:12px; background:#000;"></video>
+                        </div>
+
+                        <button class="add-btn btn-logs" onclick="addLog()">မှတ်တမ်းသိမ်းမည်</button>
+                    </div>
+                    <ul id="logList" class="photo-log-list"></ul>
+                </div>
+            </div>
+
+            <div id="expensesPage" class="page-content">
+                <button class="back-btn" onclick="goBack()">⬅️ နောက်သို့</button>
+                <div class="card">
+                    <h2>💰 ကုန်ကျစရိတ် မှတ်တမ်း</h2>
+                    <div class="form-group">
+                        <input type="text" id="expenseTitle" placeholder="အကြောင်းအရာ">
+                        <input type="number" id="expenseAmount" placeholder="ကျပ်ငွေပမာဏ">
+                        <input type="date" id="expenseDate">
+                        <button class="add-btn btn-expenses" onclick="addExpense()">ထည့်မည်</button>
+                    </div>
+                    
+                    <ul id="expenseList" class="custom-list"></ul>
+
+                    <div class="total-expense-badge" style="margin-top: 20px; margin-bottom: 0;">
+                        စုစုပေါင်း ကုန်ကျစရိတ်: <span id="totalExpense">0</span> ကျပ်
+                    </div>
+                </div>
+            </div>
+
+            <div id="phonesPage" class="page-content">
+                <button class="back-btn" onclick="goBack()">⬅️ နောက်သို့</button>
+                <div class="card">
+                    <h2>📞 ဖုန်းနံပါတ်အသစ် ထည့်ရန်</h2>
+                    <div class="form-group">
+                        <input type="text" id="phoneTitle" placeholder="နေရာ/ဌာနအမည် (ဥပမာ-စစ်ပင်ဆေးရုံ)">
+                        <input type="text" id="phoneNumber" placeholder="ဖုန်းနံပါတ်">
+                        <button class="add-btn btn-phones" onclick="addPhone()">သိမ်းမည်</button>
+                    </div>
+                    <h3 class="section-title">👥 တပ်ဖွဲ့ဝင် တာဝန်ခံများဖုန်း</h3>
+                    <ul id="phoneList" class="phone-grid-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
